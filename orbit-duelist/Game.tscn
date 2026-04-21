@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://2menl77gqlbs"]
+
+[ext_resource type="PackedScene" uid="uid://cbnbrx7qpg17k" path="res://Player1.tscn" id="1_wbfu4"]
+[ext_resource type="PackedScene" uid="uid://clc5nscb16hk1" path="res://killzone.tscn" id="2_xkndl"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.75, 0.75)
+
+[node name="Node2D" parent="." instance=ExtResource("1_wbfu4")]
+
+[node name="Meteor 1" parent="." instance=ExtResource("2_xkndl")]
+position = Vector2(108, 73)

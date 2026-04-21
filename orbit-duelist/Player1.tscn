@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbnbrx7qpg17k"]
+
+[ext_resource type="Texture2D" uid="uid://8qujcow5elsy" path="res://kenney_space-shooter-redux/PNG/playerShip1_red.png" id="1_nkmm1"]
+
+[sub_resource type="GDScript" id="GDScript_nkmm1"]
+resource_name = "Player 1 movement"
+script/source = "extends CharacterBody2D
+
+
+@export var speed: float = 300.0
+@export var rotation_speed: float = 4.0
+
+func _physics_process(delta: float) -> void:
+	
+	# 1. Handle Rotation
+	var rotation_input = 0.0
+	if Input.is_action_pressed(\"P1 left\"):
+		rotation_input -= 1.0
+	if Input.is_action_pressed(\"P1 right\"):
+		rotation_input += 1.0
+		
+	rotate(rotation_input * rotation_speed * delta)
+	
+	# 2. Constant Forward Velocity
+	# Vector2.UP (or RIGHT) rotated by the current rotation
+	var direction = Vector2.UP.rotated(rotation)
+	velocity = direction * speed
+
+	
+	move_and_slide()
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5pxne"]
+radius = 47.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = SubResource("GDScript_nkmm1")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("1_nkmm1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_5pxne")
+metadata/_edit_group_ = true
